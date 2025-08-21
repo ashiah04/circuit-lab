@@ -38,18 +38,18 @@ const TruthTable = ({ circuit, components, isVisible, onClose }) => {
   if (!isVisible) return null;
 
   return (
-    <Card>
+    <Card className="bg-gray-900/90 backdrop-blur-md border-gray-700/50 shadow-2xl">
       <CardHeader className="pb-3">
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-2">
-            <TableIcon className="w-4 h-4 text-blue-600" />
-            <CardTitle className="text-lg">Truth Table</CardTitle>
+            <TableIcon className="w-4 h-4 text-cyan-400" />
+            <CardTitle className="text-lg text-white">Truth Table</CardTitle>
           </div>
           <Button
             variant="ghost"
             size="sm"
             onClick={onClose}
-            className="hover:bg-gray-100"
+            className="hover:bg-gray-800/50 text-gray-300 hover:text-white"
           >
             <X className="w-4 h-4" />
           </Button>
