@@ -144,28 +144,28 @@ const AITutor = ({ circuit, components, isVisible, onClose }) => {
   if (!isVisible) return null;
 
   return (
-    <Card className="h-[500px] flex flex-col">
-      <CardHeader className="pb-3 border-b">
+    <Card className="h-[500px] flex flex-col bg-gray-900/90 backdrop-blur-md border-gray-700/50 shadow-2xl">
+      <CardHeader className="pb-3 border-b border-gray-700">
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-2">
-            <Brain className="w-4 h-4 text-purple-600" />
-            <CardTitle className="text-lg">AI Tutor</CardTitle>
+            <Brain className="w-4 h-4 text-purple-400" />
+            <CardTitle className="text-lg text-white">AI Tutor</CardTitle>
           </div>
           <Button
             variant="ghost"
             size="sm"
             onClick={onClose}
-            className="hover:bg-gray-100"
+            className="hover:bg-gray-800/50 text-gray-300 hover:text-white"
           >
             <X className="w-4 h-4" />
           </Button>
         </div>
         <div className="flex space-x-2">
-          <Badge className="bg-purple-100 text-purple-800 text-xs">
+          <Badge className="bg-gradient-to-r from-purple-600/20 to-pink-600/20 text-purple-300 border-purple-500/30 text-xs">
             <Zap className="w-3 h-3 mr-1" />
             AI Powered
           </Badge>
-          <Badge variant="outline" className="text-xs">
+          <Badge variant="outline" className="text-xs border-gray-600 text-gray-400">
             Step-by-step Learning
           </Badge>
         </div>
