@@ -215,16 +215,16 @@ const AITutor = ({ circuit, components, isVisible, onClose }) => {
               <div className={`max-w-[85%] flex space-x-2 ${message.type === 'user' ? 'flex-row-reverse space-x-reverse' : ''}`}>
                 <div className={`w-6 h-6 rounded-full flex items-center justify-center text-xs ${
                   message.type === 'user' 
-                    ? 'bg-blue-600 text-white' 
-                    : 'bg-purple-600 text-white'
+                    ? 'bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-lg shadow-purple-500/25' 
+                    : 'bg-gradient-to-r from-cyan-600 to-blue-600 text-white shadow-lg shadow-cyan-500/25'
                 }`}>
                   {message.type === 'user' ? <User className="w-3 h-3" /> : <Bot className="w-3 h-3" />}
                 </div>
                 <div
-                  className={`px-3 py-2 rounded-lg text-sm ${
+                  className={`px-3 py-2 rounded-lg text-sm max-w-xs ${
                     message.type === 'user'
-                      ? 'bg-blue-600 text-white'
-                      : 'bg-gray-100 text-gray-900'
+                      ? 'bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-lg shadow-purple-500/25'
+                      : 'bg-gray-800 text-gray-100 border border-gray-700'
                   }`}
                 >
                   {message.content}
