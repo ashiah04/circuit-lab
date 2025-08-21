@@ -144,8 +144,8 @@ const TruthTable = ({ circuit, components, isVisible, onClose }) => {
           </div>
         ) : (
           <div className="text-center py-8">
-            <AlertCircle className="w-8 h-8 text-gray-400 mx-auto mb-3" />
-            <p className="text-gray-600 mb-2">No Logic Gates Found</p>
+            <AlertCircle className="w-8 h-8 text-gray-500 mx-auto mb-3" />
+            <p className="text-gray-300 mb-2">No Logic Gates Found</p>
             <p className="text-sm text-gray-500">Add some logic gates to generate truth table</p>
           </div>
         )}
