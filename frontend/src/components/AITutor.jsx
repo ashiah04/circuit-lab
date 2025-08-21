@@ -253,13 +253,13 @@ const AITutor = ({ circuit, components, isVisible, onClose }) => {
         </div>
 
         {/* Input */}
-        <div className="border-t p-3">
+        <div className="border-t border-gray-700 p-3 bg-gray-800/50">
           <div className="flex space-x-2">
             <Textarea
               value={inputText}
               onChange={(e) => setInputText(e.target.value)}
               placeholder="Ask me about digital circuits..."
-              className="flex-1 min-h-[40px] max-h-[80px] resize-none text-sm"
+              className="flex-1 min-h-[40px] max-h-[80px] resize-none text-sm bg-gray-800 border-gray-600 text-white placeholder-gray-400 focus:border-purple-500"
               onKeyPress={(e) => {
                 if (e.key === 'Enter' && !e.shiftKey) {
                   e.preventDefault();
@@ -270,7 +270,7 @@ const AITutor = ({ circuit, components, isVisible, onClose }) => {
             <Button
               onClick={handleSendMessage}
               disabled={!inputText.trim() || isTyping}
-              className="bg-purple-600 hover:bg-purple-700"
+              className="bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 shadow-lg shadow-purple-500/25"
             >
               <Send className="w-4 h-4" />
             </Button>
