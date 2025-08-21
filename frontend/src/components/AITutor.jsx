@@ -173,13 +173,13 @@ const AITutor = ({ circuit, components, isVisible, onClose }) => {
 
       <CardContent className="flex-1 flex flex-col p-0">
         {/* Quick Actions */}
-        <div className="p-3 border-b bg-gray-50">
+        <div className="p-3 border-b border-gray-700 bg-gray-800/30">
           <div className="flex space-x-2">
             <Button
               variant="outline"
               size="sm"
               onClick={() => handleQuickAction('explain')}
-              className="text-xs"
+              className="text-xs border-gray-600 hover:bg-gray-800/50 text-gray-300 hover:text-white"
             >
               <BookOpen className="w-3 h-3 mr-1" />
               Explain
@@ -188,7 +188,7 @@ const AITutor = ({ circuit, components, isVisible, onClose }) => {
               variant="outline"
               size="sm"
               onClick={() => handleQuickAction('quiz')}
-              className="text-xs"
+              className="text-xs border-gray-600 hover:bg-gray-800/50 text-gray-300 hover:text-white"
             >
               <HelpCircle className="w-3 h-3 mr-1" />
               Quiz Me
@@ -197,7 +197,7 @@ const AITutor = ({ circuit, components, isVisible, onClose }) => {
               variant="outline"
               size="sm"
               onClick={() => handleQuickAction('help')}
-              className="text-xs"
+              className="text-xs border-gray-600 hover:bg-gray-800/50 text-gray-300 hover:text-white"
             >
               <Lightbulb className="w-3 h-3 mr-1" />
               Help
