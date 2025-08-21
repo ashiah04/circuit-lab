@@ -60,13 +60,13 @@ const TruthTable = ({ circuit, components, isVisible, onClose }) => {
           <div className="space-y-4">
             {/* Circuit Info */}
             <div className="flex items-center justify-between">
-              <Badge variant="secondary" className="bg-blue-100 text-blue-800">
+              <Badge className="bg-cyan-600/20 text-cyan-300 border-cyan-500/30">
                 {components.find(c => ['AND', 'OR', 'NOT', 'NAND', 'NOR', 'XOR', 'XNOR'].includes(c.type))?.type} Gate
               </Badge>
               <Button
                 variant="outline"
                 size="sm"
-                className="text-xs"
+                className="text-xs border-gray-600 hover:bg-gray-800/50 text-gray-300 hover:text-white"
               >
                 <Download className="w-3 h-3 mr-1" />
                 Export
@@ -74,27 +74,27 @@ const TruthTable = ({ circuit, components, isVisible, onClose }) => {
             </div>
 
             {/* Truth Table */}
-            <div className="border rounded-lg overflow-hidden">
+            <div className="border border-gray-700 rounded-lg overflow-hidden bg-gray-800/50">
               <table className="w-full text-sm">
-                <thead className="bg-gray-50">
+                <thead className="bg-gray-900/50">
                   <tr>
                     {getInputLabels(truthTableData[0].inputs.length).map((label, index) => (
-                      <th key={index} className="px-3 py-2 text-left font-medium text-gray-700 border-r">
+                      <th key={index} className="px-3 py-2 text-left font-medium text-gray-300 border-r border-gray-700">
                         {label}
                       </th>
                     ))}
-                    <th className="px-3 py-2 text-left font-medium text-gray-700">
+                    <th className="px-3 py-2 text-left font-medium text-gray-300">
                       Output
                     </th>
                   </tr>
                 </thead>
                 <tbody>
                   {truthTableData.map((row, rowIndex) => (
-                    <tr key={rowIndex} className={rowIndex % 2 === 0 ? 'bg-white' : 'bg-gray-50'}>
+                    <tr key={rowIndex} className={rowIndex % 2 === 0 ? 'bg-gray-800/30' : 'bg-gray-900/30'}>
                       {row.inputs.map((input, inputIndex) => (
-                        <td key={inputIndex} className="px-3 py-2 border-r text-center">
+                        <td key={inputIndex} className="px-3 py-2 border-r border-gray-700 text-center">
                           <Badge 
-                            className={`w-6 h-6 p-0 text-xs ${input ? 'bg-green-600' : 'bg-red-600'}`}
+                            className={`w-6 h-6 p-0 text-xs font-bold ${input ? 'bg-lime-600 hover:bg-lime-600' : 'bg-red-600 hover:bg-red-600'}`}
                           >
                             {input}
                           </Badge>
@@ -102,7 +102,7 @@ const TruthTable = ({ circuit, components, isVisible, onClose }) => {
                       ))}
                       <td className="px-3 py-2 text-center">
                         <Badge 
-                          className={`w-6 h-6 p-0 text-xs ${row.output ? 'bg-green-600' : 'bg-red-600'}`}
+                          className={`w-6 h-6 p-0 text-xs font-bold ${row.output ? 'bg-lime-600 hover:bg-lime-600' : 'bg-red-600 hover:bg-red-600'}`}
                         >
                           {row.output}
                         </Badge>
@@ -114,11 +114,11 @@ const TruthTable = ({ circuit, components, isVisible, onClose }) => {
             </div>
 
             {/* Analysis */}
-            <div className="bg-blue-50 border border-blue-200 rounded-lg p-3">
+            <div className="bg-gradient-to-r from-purple-900/30 to-cyan-900/30 border border-purple-500/30 rounded-lg p-3 backdrop-blur-sm">
               <div className="flex items-start space-x-2">
-                <CheckCircle className="w-4 h-4 text-blue-600 mt-0.5 flex-shrink-0" />
-                <div className="text-sm text-blue-800">
-                  <p className="font-medium mb-1">Analysis</p>
+                <CheckCircle className="w-4 h-4 text-purple-400 mt-0.5 flex-shrink-0" />
+                <div className="text-sm text-purple-200">
+                  <p className="font-medium mb-1 text-white">Analysis</p>
                   <p>
                     {mockLogicGates.find(g => g.type === components.find(c => 
                       ['AND', 'OR', 'NOT', 'NAND', 'NOR', 'XOR', 'XNOR'].includes(c.type)
@@ -130,13 +130,13 @@ const TruthTable = ({ circuit, components, isVisible, onClose }) => {
 
             {/* Quick Facts */}
             <div className="grid grid-cols-2 gap-3 text-xs">
-              <div className="bg-gray-50 rounded p-2">
-                <div className="font-medium text-gray-700">Total Combinations</div>
-                <div className="text-lg font-bold text-gray-900">{truthTableData.length}</div>
+              <div className="bg-gray-800/50 rounded p-2 border border-gray-700">
+                <div className="font-medium text-gray-300">Total Combinations</div>
+                <div className="text-lg font-bold text-white">{truthTableData.length}</div>
               </div>
-              <div className="bg-gray-50 rounded p-2">
-                <div className="font-medium text-gray-700">HIGH Outputs</div>
-                <div className="text-lg font-bold text-green-600">
+              <div className="bg-gray-800/50 rounded p-2 border border-gray-700">
+                <div className="font-medium text-gray-300">HIGH Outputs</div>
+                <div className="text-lg font-bold text-lime-400">
                   {truthTableData.filter(row => row.output).length}
                 </div>
               </div>
